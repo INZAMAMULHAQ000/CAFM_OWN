@@ -1,0 +1,15 @@
+C:\www\GLM\New folder (2)\CAFM.Application\bin\Debug\net10.0\CAFM.Application.deps.json
+C:\www\GLM\New folder (2)\CAFM.Application\bin\Debug\net10.0\CAFM.Application.dll
+C:\www\GLM\New folder (2)\CAFM.Application\bin\Debug\net10.0\CAFM.Application.pdb
+C:\www\GLM\New folder (2)\CAFM.Application\bin\Debug\net10.0\CAFM.Domain.dll
+C:\www\GLM\New folder (2)\CAFM.Application\bin\Debug\net10.0\CAFM.Domain.pdb
+C:\www\GLM\New folder (2)\CAFM.Application\obj\Debug\net10.0\CAFM.Application.csproj.AssemblyReference.cache
+C:\www\GLM\New folder (2)\CAFM.Application\obj\Debug\net10.0\CAFM.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\www\GLM\New folder (2)\CAFM.Application\obj\Debug\net10.0\CAFM.Application.AssemblyInfoInputs.cache
+C:\www\GLM\New folder (2)\CAFM.Application\obj\Debug\net10.0\CAFM.Application.AssemblyInfo.cs
+C:\www\GLM\New folder (2)\CAFM.Application\obj\Debug\net10.0\CAFM.Application.csproj.CoreCompileInputs.cache
+C:\www\GLM\New folder (2)\CAFM.Application\obj\Debug\net10.0\CAFM.App.4FC92E60.Up2Date
+C:\www\GLM\New folder (2)\CAFM.Application\obj\Debug\net10.0\CAFM.Application.dll
+C:\www\GLM\New folder (2)\CAFM.Application\obj\Debug\net10.0\refint\CAFM.Application.dll
+C:\www\GLM\New folder (2)\CAFM.Application\obj\Debug\net10.0\CAFM.Application.pdb
+C:\www\GLM\New folder (2)\CAFM.Application\obj\Debug\net10.0\ref\CAFM.Application.dll

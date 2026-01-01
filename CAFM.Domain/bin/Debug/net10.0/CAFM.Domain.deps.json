@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "CAFM.Domain/1.0.0": {
+        "runtime": {
+          "CAFM.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "CAFM.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,11 @@
+C:\www\GLM\New folder (2)\CAFM.Domain\bin\Debug\net10.0\CAFM.Domain.deps.json
+C:\www\GLM\New folder (2)\CAFM.Domain\bin\Debug\net10.0\CAFM.Domain.dll
+C:\www\GLM\New folder (2)\CAFM.Domain\bin\Debug\net10.0\CAFM.Domain.pdb
+C:\www\GLM\New folder (2)\CAFM.Domain\obj\Debug\net10.0\CAFM.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\www\GLM\New folder (2)\CAFM.Domain\obj\Debug\net10.0\CAFM.Domain.AssemblyInfoInputs.cache
+C:\www\GLM\New folder (2)\CAFM.Domain\obj\Debug\net10.0\CAFM.Domain.AssemblyInfo.cs
+C:\www\GLM\New folder (2)\CAFM.Domain\obj\Debug\net10.0\CAFM.Domain.csproj.CoreCompileInputs.cache
+C:\www\GLM\New folder (2)\CAFM.Domain\obj\Debug\net10.0\CAFM.Domain.dll
+C:\www\GLM\New folder (2)\CAFM.Domain\obj\Debug\net10.0\refint\CAFM.Domain.dll
+C:\www\GLM\New folder (2)\CAFM.Domain\obj\Debug\net10.0\CAFM.Domain.pdb
+C:\www\GLM\New folder (2)\CAFM.Domain\obj\Debug\net10.0\ref\CAFM.Domain.dll

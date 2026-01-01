@@ -1,0 +1,46 @@
+using CAFM.Domain.Common;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace CAFM.Domain.Entities
+{
+    public enum WorkOrderType
+    {
+        Breakdown,
+        Preventive,
+        Inspection
+    }
+
+    public class WorkOrder : BaseEntity
+    {
+        public string WorkOrderNumber { get; set; } = string.Empty;
+        
+        public Guid? AssetId { get; set; }
+        public Asset? Asset { get; set; }
+        
+        public Guid LocationId { get; set; }
+        public Location? Location { get; set; }
+        
+        public WorkOrderType WorkOrderType { get; set; }
+        
+        public Guid PriorityId { get; set; }
+        public Priority? Priority { get; set; }
+        
+        public Guid StatusId { get; set; }
+        public Status? Status { get; set; }
+        
+        public DateTime? SLAStartTime { get; set; }
+        public DateTime? SLAEndTime { get; set; }
+        
+        public Guid CreatedByUserId { get; set; }
+        public Guid? AssignedToUserId { get; set; }
+        
+        public string Description { get; set; } = string.Empty;
+        
+        public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
+        public DateTime? ClosedDate { get; set; }
+        
+        public ICollection<WorkOrderTask> Tasks { get; set; } = new List<WorkOrderTask>();
+        public ICollection<WorkOrderComment> Comments { get; set; } = new List<WorkOrderComment>();
+        public ICollection<WorkOrderAttachment> Attachments { get; set; } = new List<WorkOrderAttachment>();
+    }
+}

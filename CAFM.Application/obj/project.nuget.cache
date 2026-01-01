@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "9XUHDNbtVnc=",
+  "success": true,
+  "projectFilePath": "C:\\www\\GLM\\New folder (2)\\CAFM.Application\\CAFM.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\tonye\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512"
+  ],
+  "logs": []
+}

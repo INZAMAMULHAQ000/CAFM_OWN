@@ -222,3 +222,4 @@ C:\www\GLM\New folder (2)\CAFM.API\obj\Debug\net10.0\refint\CAFM.API.dll
 C:\www\GLM\New folder (2)\CAFM.API\obj\Debug\net10.0\CAFM.API.pdb
 C:\www\GLM\New folder (2)\CAFM.API\obj\Debug\net10.0\CAFM.API.genruntimeconfig.cache
 C:\www\GLM\New folder (2)\CAFM.API\obj\Debug\net10.0\ref\CAFM.API.dll
+C:\www\GLM\New folder (2)\CAFM.API\obj\Debug\net10.0\CAFM.API.sourcelink.json

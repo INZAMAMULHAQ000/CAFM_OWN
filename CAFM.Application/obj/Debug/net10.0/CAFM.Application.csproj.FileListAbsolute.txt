@@ -13,3 +13,4 @@ C:\www\GLM\New folder (2)\CAFM.Application\obj\Debug\net10.0\CAFM.Application.dl
 C:\www\GLM\New folder (2)\CAFM.Application\obj\Debug\net10.0\refint\CAFM.Application.dll
 C:\www\GLM\New folder (2)\CAFM.Application\obj\Debug\net10.0\CAFM.Application.pdb
 C:\www\GLM\New folder (2)\CAFM.Application\obj\Debug\net10.0\ref\CAFM.Application.dll
+C:\www\GLM\New folder (2)\CAFM.Application\obj\Debug\net10.0\CAFM.Application.sourcelink.json

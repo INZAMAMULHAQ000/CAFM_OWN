@@ -13,6 +13,7 @@ namespace CAFM.Application.Services
         private readonly IPriorityRepository _priorityRepository;
         private readonly IStatusRepository _statusRepository;
         private readonly IWorkOrderTaskRepository _taskRepository;
+        private readonly IComplaintRepository _complaintRepository;
         private readonly IMapper _mapper;
 
         public WorkOrderService(
@@ -20,12 +21,14 @@ namespace CAFM.Application.Services
             IPriorityRepository priorityRepository,
             IStatusRepository statusRepository,
             IWorkOrderTaskRepository taskRepository,
+            IComplaintRepository complaintRepository,
             IMapper mapper)
         {
             _repository = repository;
             _priorityRepository = priorityRepository;
             _statusRepository = statusRepository;
             _taskRepository = taskRepository;
+            _complaintRepository = complaintRepository;
             _mapper = mapper;
         }
 
@@ -113,6 +116,14 @@ namespace CAFM.Application.Services
             }
 
             await _repository.UpdateAsync(workOrder);
+
+            // Sync Complaint status if linked
+            var linkedComplaint = (await _complaintRepository.FindAsync(c => c.WorkOrderId == workOrder.Id)).FirstOrDefault();
+            if (linkedComplaint != null)
+            {
+                linkedComplaint.StatusId = workOrder.StatusId;
+                await _complaintRepository.UpdateAsync(linkedComplaint);
+            }
         }
 
         public async Task ChangeStatusAsync(Guid workOrderId, Guid statusId)
@@ -139,6 +150,15 @@ namespace CAFM.Application.Services
 
             workOrder.StatusId = statusId;
             await _repository.UpdateAsync(workOrder);
+
+            // Sync Complaint status and closed state if linked
+            var linkedComplaint = (await _complaintRepository.FindAsync(c => c.WorkOrderId == workOrder.Id)).FirstOrDefault();
+            if (linkedComplaint != null)
+            {
+                linkedComplaint.StatusId = statusId;
+                linkedComplaint.ClosedAt = newStatus.IsClosedState ? DateTime.UtcNow : null;
+                await _complaintRepository.UpdateAsync(linkedComplaint);
+            }
         }
 
         public async Task<IEnumerable<WorkOrderResponseDto>> GetByTechnicianAsync(Guid technicianId)

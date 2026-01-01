@@ -17,3 +17,4 @@ C:\www\GLM\New folder (2)\CAFM.Infrastructure\obj\Debug\net10.0\refint\CAFM.Infr
 C:\www\GLM\New folder (2)\CAFM.Infrastructure\obj\Debug\net10.0\CAFM.Infrastructure.pdb
 C:\www\GLM\New folder (2)\CAFM.Infrastructure\obj\Debug\net10.0\CAFM.Infrastructure.genruntimeconfig.cache
 C:\www\GLM\New folder (2)\CAFM.Infrastructure\obj\Debug\net10.0\ref\CAFM.Infrastructure.dll
+C:\www\GLM\New folder (2)\CAFM.Infrastructure\obj\Debug\net10.0\CAFM.Infrastructure.sourcelink.json

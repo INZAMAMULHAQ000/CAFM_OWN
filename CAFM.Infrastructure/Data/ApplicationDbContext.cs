@@ -35,6 +35,16 @@ namespace CAFM.Infrastructure.Data
         public DbSet<WorkOrderComment> WorkOrderComments { get; set; }
         public DbSet<WorkOrderAttachment> WorkOrderAttachments { get; set; }
 
+        // PPM Entities
+        public DbSet<PpmPlan> PpmPlans { get; set; }
+        public DbSet<PpmChecklistItem> PpmChecklistItems { get; set; }
+        public DbSet<PpmSchedule> PpmSchedules { get; set; }
+
+        // Complaint Management Entities
+        public DbSet<Complaint> Complaints { get; set; }
+        public DbSet<ComplaintComment> ComplaintComments { get; set; }
+        public DbSet<ComplaintAttachment> ComplaintAttachments { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -45,6 +55,11 @@ namespace CAFM.Infrastructure.Data
             modelBuilder.Entity<Building>().HasQueryFilter(e => !e.IsDeleted);
             modelBuilder.Entity<Floor>().HasQueryFilter(e => !e.IsDeleted);
             modelBuilder.Entity<Location>().HasQueryFilter(e => !e.IsDeleted);
+
+            // Complaint Soft Delete Filters
+            modelBuilder.Entity<Complaint>().HasQueryFilter(e => !e.IsDeleted);
+            modelBuilder.Entity<ComplaintComment>().HasQueryFilter(e => !e.IsDeleted);
+            modelBuilder.Entity<ComplaintAttachment>().HasQueryFilter(e => !e.IsDeleted);
 
             // Asset Soft Delete Filters
             modelBuilder.Entity<AssetCategory>().HasQueryFilter(e => !e.IsDeleted);
@@ -200,6 +215,91 @@ namespace CAFM.Infrastructure.Data
             modelBuilder.Entity<WorkOrder>()
                 .HasIndex(w => w.WorkOrderNumber)
                 .IsUnique();
+
+            // PPM Query Filters
+            modelBuilder.Entity<PpmPlan>().HasQueryFilter(e => !e.IsDeleted);
+            modelBuilder.Entity<PpmChecklistItem>().HasQueryFilter(e => !e.IsDeleted);
+            modelBuilder.Entity<PpmSchedule>().HasQueryFilter(e => !e.IsDeleted);
+
+            // PPM Relationships
+            
+            // PpmPlan -> ChecklistItems
+            modelBuilder.Entity<PpmPlan>()
+                .HasMany(p => p.ChecklistItems)
+                .WithOne(c => c.PpmPlan)
+                .HasForeignKey(c => c.PpmPlanId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // PpmPlan -> Schedules
+            modelBuilder.Entity<PpmPlan>()
+                .HasMany(p => p.Schedules)
+                .WithOne(s => s.PpmPlan)
+                .HasForeignKey(s => s.PpmPlanId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // PpmPlan -> Asset
+            modelBuilder.Entity<PpmPlan>()
+                .HasOne(p => p.Asset)
+                .WithMany()
+                .HasForeignKey(p => p.AssetId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // PpmPlan -> Priority
+            modelBuilder.Entity<PpmPlan>()
+                .HasOne(p => p.Priority)
+                .WithMany()
+                .HasForeignKey(p => p.PriorityId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // PpmSchedule -> WorkOrder
+            modelBuilder.Entity<PpmSchedule>()
+                .HasOne(s => s.WorkOrder)
+                .WithMany()
+                .HasForeignKey(s => s.WorkOrderId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Complaint Management Relationships
+            modelBuilder.Entity<Complaint>()
+                .HasOne(c => c.Location)
+                .WithMany()
+                .HasForeignKey(c => c.LocationId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Complaint>()
+                .HasOne(c => c.Asset)
+                .WithMany()
+                .HasForeignKey(c => c.AssetId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Complaint>()
+                .HasOne(c => c.WorkOrder)
+                .WithMany()
+                .HasForeignKey(c => c.WorkOrderId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Complaint>()
+                .HasOne(c => c.Priority)
+                .WithMany()
+                .HasForeignKey(c => c.PriorityId)
+                .OnDelete(DeleteBehavior.Restrict);
+            
+            modelBuilder.Entity<Complaint>()
+                .HasOne(c => c.Status)
+                .WithMany()
+                .HasForeignKey(c => c.StatusId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Complaint>()
+                .HasMany(c => c.Comments)
+                .WithOne(c => c.Complaint)
+                .HasForeignKey(c => c.ComplaintId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Complaint>()
+                .HasMany(c => c.Attachments)
+                .WithOne(c => c.Complaint)
+                .HasForeignKey(c => c.ComplaintId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
 
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)

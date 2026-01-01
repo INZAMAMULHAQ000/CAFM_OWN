@@ -37,6 +37,13 @@ builder.Services.AddScoped<IWorkOrderTaskService, WorkOrderTaskService>();
 builder.Services.AddScoped<IWorkOrderCommentService, WorkOrderCommentService>();
 builder.Services.AddScoped<IWorkOrderAttachmentService, WorkOrderAttachmentService>();
 
+builder.Services.AddScoped<IPpmService, PpmService>();
+builder.Services.AddScoped<IPpmChecklistItemService, PpmChecklistItemService>();
+
+builder.Services.AddScoped<IComplaintService, ComplaintService>();
+builder.Services.AddScoped<IComplaintCommentService, ComplaintCommentService>();
+builder.Services.AddScoped<IComplaintAttachmentService, ComplaintAttachmentService>();
+
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();

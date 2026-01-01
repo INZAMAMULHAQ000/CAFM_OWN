@@ -25,6 +25,14 @@ namespace CAFM.Infrastructure
             services.AddScoped<IWorkOrderCommentRepository, WorkOrderCommentRepository>();
             services.AddScoped<IWorkOrderAttachmentRepository, WorkOrderAttachmentRepository>();
 
+            services.AddScoped<IPpmPlanRepository, PpmPlanRepository>();
+            services.AddScoped<IPpmScheduleRepository, PpmScheduleRepository>();
+            services.AddScoped<IPpmChecklistItemRepository, PpmChecklistItemRepository>();
+
+            services.AddScoped<IComplaintRepository, ComplaintRepository>();
+            services.AddScoped<IComplaintCommentRepository, ComplaintCommentRepository>();
+            services.AddScoped<IComplaintAttachmentRepository, ComplaintAttachmentRepository>();
+
             return services;
         }
     }

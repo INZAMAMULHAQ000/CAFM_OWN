@@ -16,6 +16,10 @@ using CAFM.Application.DTOs.WorkOrder;
 using CAFM.Application.DTOs.WorkOrderTask;
 using CAFM.Application.DTOs.WorkOrderComment;
 using CAFM.Application.DTOs.WorkOrderAttachment;
+using CAFM.Application.DTOs.Ppm;
+using CAFM.Application.DTOs.Complaint;
+using CAFM.Application.DTOs.ComplaintComment;
+using CAFM.Application.DTOs.ComplaintAttachment;
 
 namespace CAFM.Application.Mappings
 {
@@ -118,6 +122,40 @@ namespace CAFM.Application.Mappings
             // WorkOrderAttachment
             CreateMap<WorkOrderAttachment, WorkOrderAttachmentResponseDto>();
             CreateMap<CreateWorkOrderAttachmentDto, WorkOrderAttachment>();
+
+            // PPM
+            CreateMap<PpmPlan, PpmPlanResponseDto>()
+                .ForMember(dest => dest.AssetName, opt => opt.MapFrom(src => src.Asset != null ? src.Asset.Name : string.Empty))
+                .ForMember(dest => dest.PriorityName, opt => opt.MapFrom(src => src.Priority != null ? src.Priority.Name : string.Empty));
+            CreateMap<CreatePpmPlanDto, PpmPlan>();
+            CreateMap<UpdatePpmPlanDto, PpmPlan>();
+
+            CreateMap<PpmChecklistItem, PpmChecklistItemResponseDto>();
+            CreateMap<CreatePpmChecklistItemDto, PpmChecklistItem>();
+            CreateMap<UpdatePpmChecklistItemDto, PpmChecklistItem>();
+
+            CreateMap<PpmSchedule, PpmScheduleResponseDto>()
+                .ForMember(dest => dest.WorkOrderNumber, opt => opt.MapFrom(src => src.WorkOrder != null ? src.WorkOrder.WorkOrderNumber : string.Empty));
+
+            // Complaint Management
+            CreateMap<Complaint, ComplaintResponseDto>()
+                .ForMember(dest => dest.LocationName, opt => opt.MapFrom(src => src.Location != null ? src.Location.Name : string.Empty))
+                .ForMember(dest => dest.AssetName, opt => opt.MapFrom(src => src.Asset != null ? src.Asset.Name : null))
+                .ForMember(dest => dest.PriorityName, opt => opt.MapFrom(src => src.Priority != null ? src.Priority.Name : string.Empty))
+                .ForMember(dest => dest.StatusName, opt => opt.MapFrom(src => src.Status != null ? src.Status.Name : string.Empty))
+                .ForMember(dest => dest.WorkOrderNumber, opt => opt.MapFrom(src => src.WorkOrder != null ? src.WorkOrder.WorkOrderNumber : null))
+                .ForMember(dest => dest.Category, opt => opt.MapFrom(src => src.Category.ToString()))
+                .ForMember(dest => dest.Comments, opt => opt.MapFrom(src => src.Comments))
+                .ForMember(dest => dest.Attachments, opt => opt.MapFrom(src => src.Attachments));
+
+            CreateMap<CreateComplaintDto, Complaint>();
+            CreateMap<UpdateComplaintDto, Complaint>();
+
+            CreateMap<ComplaintComment, ComplaintCommentResponseDto>();
+            CreateMap<CreateComplaintCommentDto, ComplaintComment>();
+
+            CreateMap<ComplaintAttachment, ComplaintAttachmentResponseDto>();
+            CreateMap<CreateComplaintAttachmentDto, ComplaintAttachment>();
         }
     }
 }

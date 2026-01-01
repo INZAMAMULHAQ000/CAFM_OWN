@@ -95,3 +95,4 @@ C:\www\GLM\New folder (2)\CAFM\obj\Debug\net10.0\refint\CAFM.dll
 C:\www\GLM\New folder (2)\CAFM\obj\Debug\net10.0\CAFM.pdb
 C:\www\GLM\New folder (2)\CAFM\obj\Debug\net10.0\CAFM.genruntimeconfig.cache
 C:\www\GLM\New folder (2)\CAFM\obj\Debug\net10.0\ref\CAFM.dll
+C:\www\GLM\New folder (2)\CAFM\obj\Debug\net10.0\CAFM.sourcelink.json

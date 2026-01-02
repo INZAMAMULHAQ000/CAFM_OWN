@@ -20,6 +20,16 @@ using CAFM.Application.DTOs.Ppm;
 using CAFM.Application.DTOs.Complaint;
 using CAFM.Application.DTOs.ComplaintComment;
 using CAFM.Application.DTOs.ComplaintAttachment;
+using CAFM.Application.DTOs.SpareCategory;
+using CAFM.Application.DTOs.SparePart;
+using CAFM.Application.DTOs.InventoryStock;
+using CAFM.Application.DTOs.InventoryTransaction;
+using CAFM.Application.DTOs.WorkOrderSpare;
+using CAFM.Application.DTOs.Vendor;
+using CAFM.Application.DTOs.Contract;
+using CAFM.Application.DTOs.ContractAsset;
+using CAFM.Application.DTOs.ContractServiceScope;
+using CAFM.Application.DTOs.ContractDocument;
 
 namespace CAFM.Application.Mappings
 {
@@ -105,7 +115,9 @@ namespace CAFM.Application.Mappings
                 .ForMember(dest => dest.AssetName, opt => opt.MapFrom(src => src.Asset != null ? src.Asset.Name : null))
                 .ForMember(dest => dest.LocationName, opt => opt.MapFrom(src => src.Location != null ? src.Location.Name : null))
                 .ForMember(dest => dest.PriorityName, opt => opt.MapFrom(src => src.Priority != null ? src.Priority.Name : null))
-                .ForMember(dest => dest.StatusName, opt => opt.MapFrom(src => src.Status != null ? src.Status.Name : null));
+                .ForMember(dest => dest.StatusName, opt => opt.MapFrom(src => src.Status != null ? src.Status.Name : null))
+                .ForMember(dest => dest.VendorId, opt => opt.MapFrom(src => src.VendorId))
+                .ForMember(dest => dest.VendorName, opt => opt.MapFrom(src => src.Vendor != null ? src.Vendor.Name : null));
 
             CreateMap<CreateWorkOrderDto, WorkOrder>();
             CreateMap<UpdateWorkOrderDto, WorkOrder>();
@@ -156,6 +168,66 @@ namespace CAFM.Application.Mappings
 
             CreateMap<ComplaintAttachment, ComplaintAttachmentResponseDto>();
             CreateMap<CreateComplaintAttachmentDto, ComplaintAttachment>();
+
+            // Inventory Management
+            
+            // SpareCategory
+            CreateMap<SpareCategory, SpareCategoryResponseDto>();
+            CreateMap<CreateSpareCategoryDto, SpareCategory>();
+            CreateMap<UpdateSpareCategoryDto, SpareCategory>();
+            
+            // SparePart
+            CreateMap<SparePart, SparePartResponseDto>();
+            CreateMap<CreateSparePartDto, SparePart>();
+            CreateMap<UpdateSparePartDto, SparePart>();
+            
+            // InventoryStock
+            CreateMap<InventoryStock, InventoryStockResponseDto>();
+            CreateMap<CreateInventoryStockDto, InventoryStock>();
+            CreateMap<UpdateInventoryStockDto, InventoryStock>();
+            
+            // InventoryTransaction
+            CreateMap<InventoryTransaction, InventoryTransactionResponseDto>();
+            CreateMap<CreateInventoryTransactionDto, InventoryTransaction>();
+            CreateMap<UpdateInventoryTransactionDto, InventoryTransaction>();
+            
+            // WorkOrderSpare
+            CreateMap<WorkOrderSpare, WorkOrderSpareResponseDto>();
+            CreateMap<CreateWorkOrderSpareDto, WorkOrderSpare>();
+            CreateMap<UpdateWorkOrderSpareDto, WorkOrderSpare>();
+            
+            // Vendor Management
+            
+            // Vendor
+            CreateMap<Vendor, VendorResponseDto>();
+            CreateMap<CreateVendorDto, Vendor>();
+            CreateMap<UpdateVendorDto, Vendor>();
+            
+            // Contract
+            CreateMap<Contract, ContractResponseDto>()
+                .ForMember(dest => dest.ContractType, opt => opt.MapFrom(src => src.ContractType.ToString()))
+                .ForMember(dest => dest.VendorName, opt => opt.Ignore());
+            CreateMap<CreateContractDto, Contract>();
+            CreateMap<UpdateContractDto, Contract>();
+            
+            // ContractAsset
+            CreateMap<ContractAsset, ContractAssetResponseDto>()
+                .ForMember(dest => dest.ContractNumber, opt => opt.Ignore())
+                .ForMember(dest => dest.AssetName, opt => opt.Ignore());
+            CreateMap<CreateContractAssetDto, ContractAsset>();
+            CreateMap<UpdateContractAssetDto, ContractAsset>();
+            
+            // ContractServiceScope
+            CreateMap<ContractServiceScope, ContractServiceScopeResponseDto>()
+                .ForMember(dest => dest.ContractNumber, opt => opt.Ignore());
+            CreateMap<CreateContractServiceScopeDto, ContractServiceScope>();
+            CreateMap<UpdateContractServiceScopeDto, ContractServiceScope>();
+            
+            // ContractDocument
+            CreateMap<ContractDocument, ContractDocumentResponseDto>()
+                .ForMember(dest => dest.ContractNumber, opt => opt.Ignore());
+            CreateMap<CreateContractDocumentDto, ContractDocument>();
+            CreateMap<UpdateContractDocumentDto, ContractDocument>();
         }
     }
 }

@@ -14,6 +14,7 @@ namespace CAFM.Application.Services
         private readonly IStatusRepository _statusRepository;
         private readonly IWorkOrderTaskRepository _taskRepository;
         private readonly IComplaintRepository _complaintRepository;
+        private readonly IContractAssetService _contractAssetService;
         private readonly IMapper _mapper;
 
         public WorkOrderService(
@@ -22,6 +23,7 @@ namespace CAFM.Application.Services
             IStatusRepository statusRepository,
             IWorkOrderTaskRepository taskRepository,
             IComplaintRepository complaintRepository,
+            IContractAssetService contractAssetService,
             IMapper mapper)
         {
             _repository = repository;
@@ -29,6 +31,7 @@ namespace CAFM.Application.Services
             _statusRepository = statusRepository;
             _taskRepository = taskRepository;
             _complaintRepository = complaintRepository;
+            _contractAssetService = contractAssetService;
             _mapper = mapper;
         }
 
@@ -65,6 +68,16 @@ namespace CAFM.Application.Services
             // SLA Calculation
             workOrder.SLAStartTime = DateTime.UtcNow;
             workOrder.SLAEndTime = workOrder.SLAStartTime.Value.AddMinutes(priority.ResolutionTimeMinutes);
+
+            // Auto-assign vendor if the work order is for an asset under an active AMC contract
+            if (createDto.AssetId.HasValue)
+            {
+                var vendorId = await _contractAssetService.GetActiveVendorIdForAssetAsync(createDto.AssetId.Value);
+                if (vendorId.HasValue)
+                {
+                    workOrder.VendorId = vendorId.Value;
+                }
+            }
 
             if (createDto.InitialTasks != null && createDto.InitialTasks.Any())
             {

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CAFM")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c55f4754fc85341106f0d7a6be285e6414e4d816")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+844148838ee6009571cdc1e99451dd255c4ea2b5")]
 [assembly: System.Reflection.AssemblyProductAttribute("CAFM")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CAFM")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

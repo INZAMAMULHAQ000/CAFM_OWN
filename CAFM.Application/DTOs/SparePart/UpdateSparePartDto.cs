@@ -1,0 +1,15 @@
+namespace CAFM.Application.DTOs.SparePart
+{
+    public class UpdateSparePartDto
+    {
+        public Guid Id { get; set; }
+        public Guid SpareCategoryId { get; set; }
+        public string PartCode { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+        public int Unit { get; set; } // Using int to represent UnitOfMeasure enum
+        public int ReorderLevel { get; set; }
+        public bool IsActive { get; set; }
+        public decimal? UnitCost { get; set; }
+    }
+}

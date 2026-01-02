@@ -20,6 +20,8 @@ namespace CAFM.Application.DTOs.WorkOrder
         public string? StatusName { get; set; }
         public DateTime? SLAStartTime { get; set; }
         public DateTime? SLAEndTime { get; set; }
+        public Guid? VendorId { get; set; }
+        public string? VendorName { get; set; }
         public Guid CreatedByUserId { get; set; }
         public Guid? AssignedToUserId { get; set; }
         public string Description { get; set; } = string.Empty;

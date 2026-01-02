@@ -15,5 +15,6 @@ namespace CAFM.Domain.Entities
         public double AreaSqFt { get; set; }
 
         public Floor? Floor { get; set; }
+        public virtual ICollection<InventoryStock> InventoryStocks { get; set; } = new List<InventoryStock>();
     }
 }

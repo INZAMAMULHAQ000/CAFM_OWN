@@ -45,6 +45,20 @@ namespace CAFM.Infrastructure.Data
         public DbSet<ComplaintComment> ComplaintComments { get; set; }
         public DbSet<ComplaintAttachment> ComplaintAttachments { get; set; }
 
+        // Inventory Management Entities
+        public DbSet<SpareCategory> SpareCategories { get; set; }
+        public DbSet<SparePart> SpareParts { get; set; }
+        public DbSet<InventoryStock> InventoryStocks { get; set; }
+        public DbSet<InventoryTransaction> InventoryTransactions { get; set; }
+        public DbSet<WorkOrderSpare> WorkOrderSpares { get; set; }
+
+        // Vendor Management Entities
+        public DbSet<Vendor> Vendors { get; set; }
+        public DbSet<Contract> Contracts { get; set; }
+        public DbSet<ContractAsset> ContractAssets { get; set; }
+        public DbSet<ContractServiceScope> ContractServiceScopes { get; set; }
+        public DbSet<ContractDocument> ContractDocuments { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -60,6 +74,20 @@ namespace CAFM.Infrastructure.Data
             modelBuilder.Entity<Complaint>().HasQueryFilter(e => !e.IsDeleted);
             modelBuilder.Entity<ComplaintComment>().HasQueryFilter(e => !e.IsDeleted);
             modelBuilder.Entity<ComplaintAttachment>().HasQueryFilter(e => !e.IsDeleted);
+
+            // Inventory Management Soft Delete Filters
+            modelBuilder.Entity<SpareCategory>().HasQueryFilter(e => !e.IsDeleted);
+            modelBuilder.Entity<SparePart>().HasQueryFilter(e => !e.IsDeleted);
+            modelBuilder.Entity<InventoryStock>().HasQueryFilter(e => !e.IsDeleted);
+            modelBuilder.Entity<InventoryTransaction>().HasQueryFilter(e => !e.IsDeleted);
+            modelBuilder.Entity<WorkOrderSpare>().HasQueryFilter(e => !e.IsDeleted);
+
+            // Vendor Management Soft Delete Filters
+            modelBuilder.Entity<Vendor>().HasQueryFilter(e => !e.IsDeleted);
+            modelBuilder.Entity<Contract>().HasQueryFilter(e => !e.IsDeleted);
+            modelBuilder.Entity<ContractAsset>().HasQueryFilter(e => !e.IsDeleted);
+            modelBuilder.Entity<ContractServiceScope>().HasQueryFilter(e => !e.IsDeleted);
+            modelBuilder.Entity<ContractDocument>().HasQueryFilter(e => !e.IsDeleted);
 
             // Asset Soft Delete Filters
             modelBuilder.Entity<AssetCategory>().HasQueryFilter(e => !e.IsDeleted);
@@ -300,6 +328,132 @@ namespace CAFM.Infrastructure.Data
                 .WithOne(c => c.Complaint)
                 .HasForeignKey(c => c.ComplaintId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            // Inventory Management Relationships
+            
+            // SpareCategory -> SpareParts
+            modelBuilder.Entity<SpareCategory>()
+                .HasMany(sc => sc.SpareParts)
+                .WithOne(sp => sp.SpareCategory)
+                .HasForeignKey(sp => sp.SpareCategoryId)
+                .OnDelete(DeleteBehavior.Restrict);
+            
+            // SparePart -> InventoryStocks
+            modelBuilder.Entity<SparePart>()
+                .HasMany(sp => sp.InventoryStocks)
+                .WithOne(invStock => invStock.SparePart)
+                .HasForeignKey(invStock => invStock.SparePartId)
+                .OnDelete(DeleteBehavior.Cascade);
+            
+            // SparePart -> InventoryTransactions
+            modelBuilder.Entity<SparePart>()
+                .HasMany(sp => sp.InventoryTransactions)
+                .WithOne(trans => trans.SparePart)
+                .HasForeignKey(trans => trans.SparePartId)
+                .OnDelete(DeleteBehavior.Cascade);
+            
+            // SparePart -> WorkOrderSpares
+            modelBuilder.Entity<SparePart>()
+                .HasMany(sp => sp.WorkOrderSpares)
+                .WithOne(workSpare => workSpare.SparePart)
+                .HasForeignKey(workSpare => workSpare.SparePartId)
+                .OnDelete(DeleteBehavior.Restrict);
+            
+            // InventoryStock -> InventoryTransactions
+            modelBuilder.Entity<InventoryStock>()
+                .HasMany(invStock => invStock.Transactions)
+                .WithOne(trans => trans.InventoryStock)
+                .HasForeignKey(trans => trans.InventoryStockId)
+                .OnDelete(DeleteBehavior.Cascade);
+            
+            // Location -> InventoryStocks
+            modelBuilder.Entity<Location>()
+                .HasMany(l => l.InventoryStocks)
+                .WithOne(invStock => invStock.Location)
+                .HasForeignKey(invStock => invStock.LocationId)
+                .OnDelete(DeleteBehavior.Restrict);
+            
+            // WorkOrder -> WorkOrderSpares
+            modelBuilder.Entity<WorkOrder>()
+                .HasMany(wo => wo.WorkOrderSpares)
+                .WithOne(wos => wos.WorkOrder)
+                .HasForeignKey(wos => wos.WorkOrderId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Vendor Management Relationships
+            
+            // Vendor -> Contracts
+            modelBuilder.Entity<Vendor>()
+                .HasMany(v => v.Contracts)
+                .WithOne(c => c.Vendor)
+                .HasForeignKey(c => c.VendorId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Contract -> ContractAssets
+            modelBuilder.Entity<Contract>()
+                .HasMany(c => c.ContractAssets)
+                .WithOne(ca => ca.Contract)
+                .HasForeignKey(ca => ca.ContractId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Contract -> ContractServiceScopes
+            modelBuilder.Entity<Contract>()
+                .HasMany(c => c.ContractServiceScopes)
+                .WithOne(css => css.Contract)
+                .HasForeignKey(css => css.ContractId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Contract -> ContractDocuments
+            modelBuilder.Entity<Contract>()
+                .HasMany(c => c.ContractDocuments)
+                .WithOne(cd => cd.Contract)
+                .HasForeignKey(cd => cd.ContractId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // ContractAsset -> Contract
+            modelBuilder.Entity<ContractAsset>()
+                .HasOne(ca => ca.Contract)
+                .WithMany(c => c.ContractAssets)
+                .HasForeignKey(ca => ca.ContractId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // ContractAsset -> Asset
+            modelBuilder.Entity<ContractAsset>()
+                .HasOne(ca => ca.Asset)
+                .WithMany(a => a.ContractAssets)
+                .HasForeignKey(ca => ca.AssetId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // ContractServiceScope -> Contract
+            modelBuilder.Entity<ContractServiceScope>()
+                .HasOne(css => css.Contract)
+                .WithMany(c => c.ContractServiceScopes)
+                .HasForeignKey(css => css.ContractId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // ContractDocument -> Contract
+            modelBuilder.Entity<ContractDocument>()
+                .HasOne(cd => cd.Contract)
+                .WithMany(c => c.ContractDocuments)
+                .HasForeignKey(cd => cd.ContractId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // WorkOrder -> Vendor (for linking vendors to work orders)
+            modelBuilder.Entity<WorkOrder>()
+                .HasOne(w => w.Vendor)
+                .WithMany()
+                .HasForeignKey(w => w.VendorId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Contract Number Unique Index
+            modelBuilder.Entity<Contract>()
+                .HasIndex(c => c.ContractNumber)
+                .IsUnique();
+
+            // Vendor Code Unique Index
+            modelBuilder.Entity<Vendor>()
+                .HasIndex(v => v.VendorCode)
+                .IsUnique();
         }
 
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)

@@ -17,6 +17,9 @@ namespace CAFM.Domain.Entities
         public Guid? AssetId { get; set; }
         public Asset? Asset { get; set; }
         
+        public Guid? VendorId { get; set; }
+        public Vendor? Vendor { get; set; }
+        
         public Guid LocationId { get; set; }
         public Location? Location { get; set; }
         
@@ -42,5 +45,6 @@ namespace CAFM.Domain.Entities
         public ICollection<WorkOrderTask> Tasks { get; set; } = new List<WorkOrderTask>();
         public ICollection<WorkOrderComment> Comments { get; set; } = new List<WorkOrderComment>();
         public ICollection<WorkOrderAttachment> Attachments { get; set; } = new List<WorkOrderAttachment>();
+        public ICollection<WorkOrderSpare> WorkOrderSpares { get; set; } = new List<WorkOrderSpare>();
     }
 }

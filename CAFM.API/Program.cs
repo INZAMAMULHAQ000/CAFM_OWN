@@ -1,6 +1,8 @@
+using AutoMapper;
 using CAFM.Application.Interfaces.Services;
 using CAFM.Application.Mappings;
 using CAFM.Application.Services;
+using CAFM.Domain.Interfaces;
 using CAFM.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using CAFM.API.Middleware;
@@ -32,7 +34,18 @@ builder.Services.AddScoped<IAssetDocumentService, AssetDocumentService>();
 // Register Work Order Management Services
 builder.Services.AddScoped<IPriorityService, PriorityService>();
 builder.Services.AddScoped<IStatusService, StatusService>();
-builder.Services.AddScoped<IWorkOrderService, WorkOrderService>();
+//builder.Services.AddScoped<IWorkOrderService, WorkOrderService>(); // Commented out to use custom registration below
+// Custom registration for WorkOrderService with ContractAssetService dependency
+builder.Services.AddScoped<IWorkOrderService>(provider =>
+    new WorkOrderService(
+        provider.GetRequiredService<IWorkOrderRepository>(),
+        provider.GetRequiredService<IPriorityRepository>(),
+        provider.GetRequiredService<IStatusRepository>(),
+        provider.GetRequiredService<IWorkOrderTaskRepository>(),
+        provider.GetRequiredService<IComplaintRepository>(),
+        provider.GetRequiredService<IContractAssetService>(),
+        provider.GetRequiredService<IMapper>()
+    ));
 builder.Services.AddScoped<IWorkOrderTaskService, WorkOrderTaskService>();
 builder.Services.AddScoped<IWorkOrderCommentService, WorkOrderCommentService>();
 builder.Services.AddScoped<IWorkOrderAttachmentService, WorkOrderAttachmentService>();
@@ -43,6 +56,26 @@ builder.Services.AddScoped<IPpmChecklistItemService, PpmChecklistItemService>();
 builder.Services.AddScoped<IComplaintService, ComplaintService>();
 builder.Services.AddScoped<IComplaintCommentService, ComplaintCommentService>();
 builder.Services.AddScoped<IComplaintAttachmentService, ComplaintAttachmentService>();
+
+// Register Inventory Management Services
+builder.Services.AddScoped<ISpareCategoryService, SpareCategoryService>();
+builder.Services.AddScoped<ISparePartService, SparePartService>();
+builder.Services.AddScoped<IInventoryStockService, InventoryStockService>();
+builder.Services.AddScoped<IInventoryTransactionService, InventoryTransactionService>();
+builder.Services.AddScoped<IWorkOrderSpareService, WorkOrderSpareService>();
+builder.Services.AddScoped<IInventoryManagementService, InventoryManagementService>();
+
+// Register Vendor & AMC Management Services
+builder.Services.AddScoped<IVendorService, VendorService>();
+builder.Services.AddScoped<IContractService, ContractService>();
+builder.Services.AddScoped<IContractAssetService, ContractAssetService>();
+builder.Services.AddScoped<IContractServiceScopeService, ContractServiceScopeService>();
+builder.Services.AddScoped<IContractDocumentService, ContractDocumentService>();
+
+// Register Reporting Services
+builder.Services.AddScoped<ISlaService, SlaService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

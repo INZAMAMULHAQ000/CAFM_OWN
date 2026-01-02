@@ -47,5 +47,6 @@ namespace CAFM.Domain.Entities
 
         public ICollection<AssetWarranty> Warranties { get; set; } = new List<AssetWarranty>();
         public ICollection<AssetDocument> Documents { get; set; } = new List<AssetDocument>();
+        public ICollection<ContractAsset> ContractAssets { get; set; } = new List<ContractAsset>();
     }
 }

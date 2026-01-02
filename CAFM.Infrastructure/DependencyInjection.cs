@@ -25,6 +25,21 @@ namespace CAFM.Infrastructure
             services.AddScoped<IWorkOrderCommentRepository, WorkOrderCommentRepository>();
             services.AddScoped<IWorkOrderAttachmentRepository, WorkOrderAttachmentRepository>();
 
+            // Vendor Management Repositories
+            services.AddScoped<IVendorRepository, VendorRepository>();
+            services.AddScoped<IContractRepository, ContractRepository>();
+            services.AddScoped<IContractAssetRepository, ContractAssetRepository>();
+            services.AddScoped<IContractServiceScopeRepository, ContractServiceScopeRepository>();
+            services.AddScoped<IContractDocumentRepository, ContractDocumentRepository>();
+
+            // Asset Management Repositories
+            services.AddScoped<IAssetRepository, AssetRepository>();
+
+            // Inventory Management Repositories
+            services.AddScoped<IWorkOrderSpareRepository, WorkOrderSpareRepository>();
+            services.AddScoped<ISparePartRepository, SparePartRepository>();
+            services.AddScoped<IInventoryStockRepository, InventoryStockRepository>();
+
             services.AddScoped<IPpmPlanRepository, PpmPlanRepository>();
             services.AddScoped<IPpmScheduleRepository, PpmScheduleRepository>();
             services.AddScoped<IPpmChecklistItemRepository, PpmChecklistItemRepository>();

@@ -4313,11 +4313,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\www\\GLM\\New folder (2)\\CAFM.API\\CAFM.API.csproj",
+      "projectUniqueName": "c:\\www\\GLM\\New folder (2)\\CAFM.API\\CAFM.API.csproj",
       "projectName": "CAFM.API",
-      "projectPath": "C:\\www\\GLM\\New folder (2)\\CAFM.API\\CAFM.API.csproj",
+      "projectPath": "c:\\www\\GLM\\New folder (2)\\CAFM.API\\CAFM.API.csproj",
       "packagesPath": "C:\\Users\\tonye\\.nuget\\packages\\",
-      "outputPath": "C:\\www\\GLM\\New folder (2)\\CAFM.API\\obj\\",
+      "outputPath": "c:\\www\\GLM\\New folder (2)\\CAFM.API\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

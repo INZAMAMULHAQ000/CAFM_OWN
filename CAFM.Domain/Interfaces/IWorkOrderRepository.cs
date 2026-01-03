@@ -8,5 +8,6 @@ namespace CAFM.Domain.Interfaces
         Task<WorkOrder?> GetWorkOrderWithDetailsAsync(Guid id);
         Task<string?> GetLastWorkOrderNumberAsync();
         Task<IEnumerable<WorkOrder>> GetOverdueWorkOrdersAsync();
+        Task<IEnumerable<WorkOrder>> GetByAssetIdAsync(Guid assetId);
     }
 }

@@ -12,8 +12,9 @@ namespace CAFM.Domain.Entities
         Decommissioned
     }
 
-    public class Asset : BaseEntity
+    public class Asset : BaseEntity, ITenantAwareEntity
     {
+        public int TenantId { get; set; }
         [Required]
         [MaxLength(50)]
         public string AssetCode { get; set; } = string.Empty;
@@ -48,5 +49,11 @@ namespace CAFM.Domain.Entities
         public ICollection<AssetWarranty> Warranties { get; set; } = new List<AssetWarranty>();
         public ICollection<AssetDocument> Documents { get; set; } = new List<AssetDocument>();
         public ICollection<ContractAsset> ContractAssets { get; set; } = new List<ContractAsset>();
+                
+        // Predictive Maintenance
+        public ICollection<AssetFailure> Failures { get; set; } = new List<AssetFailure>();
+        public ICollection<AssetConditionReading> ConditionReadings { get; set; } = new List<AssetConditionReading>();
+        public ICollection<AssetPredictiveSignal> PredictiveSignals { get; set; } = new List<AssetPredictiveSignal>();
+        public ICollection<Alert> Alerts { get; set; } = new List<Alert>();
     }
 }

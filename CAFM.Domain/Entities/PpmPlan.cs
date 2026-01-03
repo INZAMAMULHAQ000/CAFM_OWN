@@ -14,8 +14,9 @@ namespace CAFM.Domain.Entities
         Yearly
     }
 
-    public class PpmPlan : BaseEntity
+    public class PpmPlan : BaseEntity, ITenantAwareEntity
     {
+        public int TenantId { get; set; }
         public Guid AssetId { get; set; }
         public Asset? Asset { get; set; }
         

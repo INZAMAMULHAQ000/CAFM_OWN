@@ -15,5 +15,6 @@ namespace CAFM.Domain.Interfaces
         Task UpdateAsync(T entity);
         Task DeleteAsync(T entity);
         Task SoftDeleteAsync(Guid id);
+        IQueryable<T> GetQueryable();
     }
 }

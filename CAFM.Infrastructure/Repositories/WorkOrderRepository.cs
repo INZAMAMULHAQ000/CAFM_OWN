@@ -46,5 +46,12 @@ namespace CAFM.Infrastructure.Repositories
                             !w.Status.IsClosedState)
                 .ToListAsync();
         }
+    
+        public async Task<IEnumerable<WorkOrder>> GetByAssetIdAsync(Guid assetId)
+        {
+            return await _dbSet
+                .Where(w => w.AssetId == assetId)
+                .ToListAsync();
+        }
     }
 }

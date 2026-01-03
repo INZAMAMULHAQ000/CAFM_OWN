@@ -5,8 +5,9 @@ using CAFM.Domain.Common;
 
 namespace CAFM.Domain.Entities
 {
-    public class Vendor : BaseEntity
+    public class Vendor : BaseEntity, ITenantAwareEntity
     {
+        public int TenantId { get; set; }
         [Required]
         [MaxLength(50)]
         public string VendorCode { get; set; } = string.Empty;

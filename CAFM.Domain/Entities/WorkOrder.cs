@@ -10,8 +10,9 @@ namespace CAFM.Domain.Entities
         Inspection
     }
 
-    public class WorkOrder : BaseEntity
+    public class WorkOrder : BaseEntity, ITenantAwareEntity
     {
+        public int TenantId { get; set; }
         public string WorkOrderNumber { get; set; } = string.Empty;
         
         public Guid? AssetId { get; set; }
@@ -42,9 +43,20 @@ namespace CAFM.Domain.Entities
         public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
         public DateTime? ClosedDate { get; set; }
         
+        // Mobile-specific properties
+        public string? TechnicianRemarks { get; set; }
+        public TimeSpan? TimeSpent { get; set; }
+        public DateTime? StartedAt { get; set; }
+        public DateTime? PausedAt { get; set; }
+        public bool IsPaused { get; set; }
+        public DateTime? UpdatedAt { get; set; }
+        
         public ICollection<WorkOrderTask> Tasks { get; set; } = new List<WorkOrderTask>();
         public ICollection<WorkOrderComment> Comments { get; set; } = new List<WorkOrderComment>();
         public ICollection<WorkOrderAttachment> Attachments { get; set; } = new List<WorkOrderAttachment>();
         public ICollection<WorkOrderSpare> WorkOrderSpares { get; set; } = new List<WorkOrderSpare>();
+                
+        // Predictive Maintenance
+        public ICollection<AssetFailure> Failures { get; set; } = new List<AssetFailure>();
     }
 }

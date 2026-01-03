@@ -2,8 +2,9 @@ using CAFM.Domain.Common;
 
 namespace CAFM.Domain.Entities
 {
-    public class InventoryStock : BaseEntity
+    public class InventoryStock : BaseEntity, ITenantAwareEntity
     {
+        public int TenantId { get; set; }
         public Guid SparePartId { get; set; }
         public Guid LocationId { get; set; } // Store/Location
         public int QuantityOnHand { get; set; }

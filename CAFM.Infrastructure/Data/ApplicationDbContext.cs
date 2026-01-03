@@ -59,6 +59,13 @@ namespace CAFM.Infrastructure.Data
         public DbSet<ContractServiceScope> ContractServiceScopes { get; set; }
         public DbSet<ContractDocument> ContractDocuments { get; set; }
 
+        // Production-Grade Feature Entities
+        public DbSet<AuditLog> AuditLogs { get; set; }
+        public DbSet<TenantPlan> TenantPlans { get; set; }
+        public DbSet<BackgroundJob> BackgroundJobs { get; set; }
+        public DbSet<FeatureFlag> FeatureFlags { get; set; }
+        public DbSet<CacheEntry> CacheEntries { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -95,6 +102,13 @@ namespace CAFM.Infrastructure.Data
             modelBuilder.Entity<Asset>().HasQueryFilter(e => !e.IsDeleted);
             modelBuilder.Entity<AssetWarranty>().HasQueryFilter(e => !e.IsDeleted);
             modelBuilder.Entity<AssetDocument>().HasQueryFilter(e => !e.IsDeleted);
+
+            // Production-Grade Feature Query Filters
+            modelBuilder.Entity<AuditLog>().HasQueryFilter(e => !e.IsDeleted);
+            modelBuilder.Entity<TenantPlan>().HasQueryFilter(e => !e.IsDeleted);
+            modelBuilder.Entity<BackgroundJob>().HasQueryFilter(e => !e.IsDeleted);
+            modelBuilder.Entity<FeatureFlag>().HasQueryFilter(e => !e.IsDeleted);
+            // Note: CacheEntry doesn't use soft delete as it's a cache-specific entity
 
             // Configure Relationships
 

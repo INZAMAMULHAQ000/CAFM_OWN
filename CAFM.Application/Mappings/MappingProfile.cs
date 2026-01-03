@@ -30,6 +30,8 @@ using CAFM.Application.DTOs.Contract;
 using CAFM.Application.DTOs.ContractAsset;
 using CAFM.Application.DTOs.ContractServiceScope;
 using CAFM.Application.DTOs.ContractDocument;
+using CAFM.Application.DTOs;
+using CAFM.Application.DTOs.PredictiveMaintenance;
 
 namespace CAFM.Application.Mappings
 {
@@ -82,6 +84,11 @@ namespace CAFM.Application.Mappings
                 .ForMember(dest => dest.AssetSubCategoryName, opt => opt.Ignore())
                 .ForMember(dest => dest.LocationName, opt => opt.Ignore())
                 .ForMember(dest => dest.QrCodeUrl, opt => opt.Ignore());
+            
+            CreateMap<Asset, MobileAssetResponseDto>()
+                .ForMember(dest => dest.AssetCategoryName, opt => opt.MapFrom(src => src.AssetCategory != null ? src.AssetCategory.Name : string.Empty))
+                .ForMember(dest => dest.AssetSubCategoryName, opt => opt.MapFrom(src => src.AssetSubCategory != null ? src.AssetSubCategory.Name : null))
+                .ForMember(dest => dest.LocationName, opt => opt.MapFrom(src => src.Location != null ? src.Location.Name : string.Empty));
 
             CreateMap<CreateAssetDto, Asset>();
             CreateMap<UpdateAssetDto, Asset>();
@@ -122,8 +129,20 @@ namespace CAFM.Application.Mappings
             CreateMap<CreateWorkOrderDto, WorkOrder>();
             CreateMap<UpdateWorkOrderDto, WorkOrder>();
 
+            // Mobile WorkOrder
+            CreateMap<WorkOrder, MobileWorkOrderResponseDto>()
+                .ForMember(dest => dest.AssetName, opt => opt.MapFrom(src => src.Asset != null ? src.Asset.Name : null))
+                .ForMember(dest => dest.AssetCode, opt => opt.MapFrom(src => src.Asset != null ? src.Asset.AssetCode : null))
+                .ForMember(dest => dest.LocationName, opt => opt.MapFrom(src => src.Location != null ? src.Location.Name : null))
+                .ForMember(dest => dest.PriorityName, opt => opt.MapFrom(src => src.Priority != null ? src.Priority.Name : null))
+                .ForMember(dest => dest.StatusName, opt => opt.MapFrom(src => src.Status != null ? src.Status.Name : null))
+                .ForMember(dest => dest.VendorName, opt => opt.MapFrom(src => src.Vendor != null ? src.Vendor.Name : null))
+                .ForMember(dest => dest.WorkOrderType, opt => opt.MapFrom(src => (int)src.WorkOrderType));
+
             // WorkOrderTask
             CreateMap<WorkOrderTask, WorkOrderTaskResponseDto>();
+            CreateMap<WorkOrderTask, MobileWorkOrderTaskResponseDto>()
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => (int)src.Status));
             CreateMap<CreateWorkOrderTaskDto, WorkOrderTask>();
             CreateMap<UpdateWorkOrderTaskDto, WorkOrderTask>();
 
@@ -228,6 +247,39 @@ namespace CAFM.Application.Mappings
                 .ForMember(dest => dest.ContractNumber, opt => opt.Ignore());
             CreateMap<CreateContractDocumentDto, ContractDocument>();
             CreateMap<UpdateContractDocumentDto, ContractDocument>();
+            
+            // User and Authentication
+            CreateMap<User, UserDto>()
+                .ForMember(dest => dest.TenantName, opt => opt.MapFrom(src => src.Tenant.Name));
+            CreateMap<CreateUserDto, User>();
+            CreateMap<UpdateUserDto, User>()
+                .ForMember(dest => dest.PasswordHash, opt => opt.Ignore());
+            
+            // Predictive Maintenance
+                        
+            // AssetFailure
+            CreateMap<AssetFailure, AssetFailureDto>();
+            CreateMap<CreateAssetFailureDto, AssetFailure>();
+            CreateMap<UpdateAssetFailureDto, AssetFailure>();
+                        
+            // AssetConditionReading
+            CreateMap<AssetConditionReading, AssetConditionReadingDto>();
+            CreateMap<CreateAssetConditionReadingDto, AssetConditionReading>();
+            CreateMap<UpdateAssetConditionReadingDto, AssetConditionReading>();
+                        
+            // AssetPredictiveSignal
+            CreateMap<AssetPredictiveSignal, AssetPredictiveSignalDto>();
+            CreateMap<CreateAssetPredictiveSignalDto, AssetPredictiveSignal>();
+            CreateMap<UpdateAssetPredictiveSignalDto, AssetPredictiveSignal>();
+                        
+            // Alert
+            CreateMap<Alert, AlertDto>();
+            CreateMap<CreateAlertDto, Alert>();
+            CreateMap<UpdateAlertDto, Alert>();
+            CreateMap<ResolveAlertDto, Alert>();
+                        
+            // FailureHistory
+            CreateMap<AssetFailure, FailureHistoryDto>();
         }
     }
 }

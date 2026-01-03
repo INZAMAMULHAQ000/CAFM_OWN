@@ -12,8 +12,9 @@ namespace CAFM.Domain.Entities
         Service
     }
 
-    public class Contract : BaseEntity
+    public class Contract : BaseEntity, ITenantAwareEntity
     {
+        public int TenantId { get; set; }
         [Required]
         [MaxLength(50)]
         public string ContractNumber { get; set; } = string.Empty;

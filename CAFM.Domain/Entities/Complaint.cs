@@ -12,8 +12,9 @@ namespace CAFM.Domain.Entities
         Other
     }
 
-    public class Complaint : BaseEntity
+    public class Complaint : BaseEntity, ITenantAwareEntity
     {
+        public int TenantId { get; set; }
         public string ComplaintNumber { get; set; } = string.Empty;
         
         public string RequesterName { get; set; } = string.Empty;

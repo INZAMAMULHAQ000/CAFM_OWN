@@ -10,5 +10,9 @@ namespace CAFM.Domain.Entities
         public string TaskDescription { get; set; } = string.Empty;
         public bool IsCompleted { get; set; }
         public DateTime? CompletedAt { get; set; }
+        public string? CompletedBy { get; set; }
+        
+        // Status field for mobile compatibility
+        public int Status { get; set; }
     }
 }

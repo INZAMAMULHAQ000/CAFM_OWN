@@ -10,3 +10,4 @@ C:\www\GLM\New folder (2)\CAFM.Domain\obj\Debug\net10.0\refint\CAFM.Domain.dll
 C:\www\GLM\New folder (2)\CAFM.Domain\obj\Debug\net10.0\CAFM.Domain.pdb
 C:\www\GLM\New folder (2)\CAFM.Domain\obj\Debug\net10.0\ref\CAFM.Domain.dll
 C:\www\GLM\New folder (2)\CAFM.Domain\obj\Debug\net10.0\CAFM.Domain.sourcelink.json
+C:\www\GLM\New folder (2)\CAFM.Domain\obj\Debug\net10.0\CAFM.Domain.csproj.AssemblyReference.cache

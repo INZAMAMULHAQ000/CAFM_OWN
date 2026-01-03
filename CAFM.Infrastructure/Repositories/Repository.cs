@@ -14,6 +14,8 @@ namespace CAFM.Infrastructure.Repositories
     {
         protected readonly ApplicationDbContext _context;
         protected readonly DbSet<T> _dbSet;
+        
+        public IQueryable<T> GetQueryable() => _dbSet;
 
         public Repository(ApplicationDbContext context)
         {

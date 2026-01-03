@@ -10,5 +10,12 @@ namespace CAFM.Infrastructure.Repositories
         public AssetRepository(ApplicationDbContext context) : base(context)
         {
         }
+
+        public async Task<Asset?> GetByAssetCodeAsync(string assetCode, int tenantId)
+        {
+            return await Context.Set<Asset>()
+                .Where(a => a.AssetCode == assetCode && a.TenantId == tenantId)
+                .FirstOrDefaultAsync();
+        }
     }
 }
